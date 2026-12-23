@@ -53,5 +53,3 @@ def line_list(ptrn:str="%"):
         line_list.append(line_info)
 
     return line_list
-
-line_delete(ptrn="6611")
