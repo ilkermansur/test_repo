@@ -1,6 +1,7 @@
 from fastapi import FastAPI,HTTPException
 from app.services.lines import line_list, line_add, line_delete, Line
 from zeep.exceptions import Fault
+from fastapi.responses import JSONResponse
 
 app = FastAPI(title="Phone-ADM")
 
@@ -22,8 +23,11 @@ def delete(pattern) -> str:
 
 @app.post("/line_add")
 def adding_line(data: Line):
-    try:
-        uuid = line_add(data)
-        return {"uuid": uuid}
-    except Fault as f:
-        raise HTTPException(status_code=400, detail=f.message)
+    
+    uuid = line_add(data)
+    return {"uuid": uuid}
+
+@app.exception_handler(Fault)
+def value_error(request, f):
+    return JSONResponse(status_code=400,content={"detail": str(f.message)},
+)
