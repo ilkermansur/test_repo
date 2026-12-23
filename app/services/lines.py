@@ -28,6 +28,7 @@ def line_delete(ptrn:str, partition:str="dCloud_PT") -> str:
     """ Dahili numara silmek için kullanılır """
 
     response =axl.removeLine(pattern=ptrn, routePartitionName=partition)
+
     return response["return"]
     
 def line_list(ptrn:str="%"):
@@ -52,3 +53,5 @@ def line_list(ptrn:str="%"):
         line_list.append(line_info)
 
     return line_list
+
+line_delete(ptrn="6611")
